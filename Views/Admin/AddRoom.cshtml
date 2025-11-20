@@ -1,0 +1,8 @@
+@{ Layout = "_Layout"; var hostelId = ViewBag.HostelId as int? ?? 0; }
+<h3>Add Room</h3>
+<form method="post" asp-controller="Admin" asp-action="AddRoom" class="row g-2">
+  @Html.AntiForgeryToken()
+  <input type="hidden" name="hostelId" value="@hostelId" />
+  <div class="col-8"><input name="number" class="form-control" placeholder="Room number" required /></div>
+  <div class="col-4"><button class="btn btn-primary w-100">Add Room</button></div>
+</form>

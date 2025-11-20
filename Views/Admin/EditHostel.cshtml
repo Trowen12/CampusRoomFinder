@@ -1,0 +1,9 @@
+@model CampusRoomFinder.Models.Hostel
+@{ Layout = "_Layout"; }
+<h3>Edit Hostel</h3>
+<form method="post" asp-controller="Admin" asp-action="EditHostel" class="row g-2">
+  @Html.AntiForgeryToken()
+  <input type="hidden" name="id" value="@Model.Id" />
+  <div class="col-8"><input name="name" class="form-control" value="@Model.Name" required /></div>
+  <div class="col-4"><button class="btn btn-primary w-100">Save</button></div>
+</form>

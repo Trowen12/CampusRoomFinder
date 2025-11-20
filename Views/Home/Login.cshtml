@@ -1,0 +1,16 @@
+@{ Layout = "_Layout"; }
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card p-4">
+      <h3>Student Login</h3>
+      <form method="post" asp-controller="Home" asp-action="Login" class="row g-2">
+        @Html.AntiForgeryToken()
+        <div class="col-12"><input name="username" class="form-control" placeholder="Username" required /></div>
+        <div class="col-12"><input name="password" type="password" class="form-control" placeholder="Password" required /></div>
+        <div class="col-12"><button class="btn btn-primary w-100">Login</button></div>
+      </form>
+      <hr/>
+      <p class="small text-muted">Register if you don't have an account.</p>
+    </div>
+  </div>
+</div>

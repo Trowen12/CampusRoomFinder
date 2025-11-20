@@ -1,0 +1,12 @@
+@model IEnumerable<CampusRoomFinder.Models.Booking>
+@{ Layout = "_Layout"; }
+<h3>Bookings</h3>
+<table class="table">
+  <thead><tr><th>Id</th><th>RoomId</th><th>Username</th><th>CreatedAtUtc</th></tr></thead>
+  <tbody>
+  @foreach(var b in Model)
+  {
+    <tr><td>@b.Id</td><td>@b.RoomId</td><td>@b.Username</td><td>@b.CreatedAtUtc</td></tr>
+  }
+  </tbody>
+</table>

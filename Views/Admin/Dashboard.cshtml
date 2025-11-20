@@ -1,0 +1,22 @@
+@model IEnumerable<CampusRoomFinder.Models.Hostel>
+@{ Layout = "_Layout"; }
+<div class="row">
+  <div class="col-md-3">
+    <div class="card p-3">
+      <h5>Admin Menu</h5>
+      <ul class="nav flex-column">
+        <li class="nav-item"><a class="nav-link" asp-controller="Admin" asp-action="ManageHostels">Manage Hostels</a></li>
+        <li class="nav-item"><a class="nav-link" asp-controller="Admin" asp-action="Bookings">Bookings</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="col-md-9">
+    <h3>Overview</h3>
+    <div class="row g-3">
+    @foreach(var h in Model)
+    {
+      <div class="col-md-4"><div class="card p-3">@h.Name</div></div>
+    }
+    </div>
+  </div>
+</div>

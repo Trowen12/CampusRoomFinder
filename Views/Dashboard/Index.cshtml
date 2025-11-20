@@ -1,0 +1,19 @@
+@model IEnumerable<CampusRoomFinder.Models.Hostel>
+@{ Layout = "_Layout"; var user = ViewBag.User as string; }
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2>Hostels</h2>
+  <div><span class="text-muted">Logged in as <strong>@user</strong></span> <a class="btn btn-outline-secondary" asp-controller="Home" asp-action="Logout">Logout</a></div>
+</div>
+
+<div class="row g-3">
+@foreach(var h in Model)
+{
+  <div class="col-md-4">
+    <div class="card p-3">
+      <h5>@h.Name</h5>
+      <p class="small text-muted">Close to campus facilities</p>
+      <a class="btn btn-primary" asp-controller="Booking" asp-action="Rooms" asp-route-id="@h.Id">View rooms</a>
+    </div>
+  </div>
+}
+</div>

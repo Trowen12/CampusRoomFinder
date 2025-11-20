@@ -1,0 +1,7 @@
+@{ Layout = "_Layout"; }
+<h3>Add Hostel</h3>
+<form method="post" asp-controller="Admin" asp-action="AddHostel" class="row g-2">
+  @Html.AntiForgeryToken()
+  <div class="col-8"><input name="name" class="form-control" placeholder="Hostel name" required /></div>
+  <div class="col-4"><button class="btn btn-primary w-100">Add</button></div>
+</form>

@@ -1,0 +1,5 @@
+:root{--campus-blue:#0d6efd;--campus-accent:#6610f2;--bg:#f7fbff;}
+body{background:var(--bg);color:#07263b;font-family:Inter,system-ui,Segoe UI,Roboto,Arial;}
+.campus-navbar{background:linear-gradient(90deg,var(--campus-blue),var(--campus-accent));padding:10px;}
+.campus-hero{padding:36px 0;background:linear-gradient(180deg,rgba(13,110,253,0.14),rgba(102,16,242,0.06));border-radius:6px;margin-bottom:18px;color:white;}
+.btn-primary{background:linear-gradient(90deg,var(--campus-blue),var(--campus-accent));border:none;}

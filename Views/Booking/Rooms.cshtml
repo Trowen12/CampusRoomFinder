@@ -1,0 +1,30 @@
+@model IEnumerable<dynamic>
+@{
+    Layout = "_Layout";
+    var hostel = ViewBag.HostelName as string;
+    var user = ViewBag.User as string;
+}
+<h3>@hostel - Rooms</h3>
+
+<div class="row g-3">
+    @foreach (var r in Model)
+    {
+        <div class="col-md-4">
+            <div class="card p-3">
+                <h5>Room @r.Number</h5>
+                <p class="small text-muted">@(r.IsBooked ? "Booked by " + r.BookedBy : "Available")</p>
+                @if (r.IsBooked)
+                {
+                    <button class="btn btn-secondary" disabled>Booked</button>
+                }
+                else
+                {
+                    <form method="post" asp-controller="Booking" asp-action="Book">
+                        <input type="hidden" name="roomId" value="@r.RoomId" />
+                        <button class="btn btn-primary">Book (24h)</button>
+                    </form>
+                }
+            </div>
+        </div>
+    }
+</div>

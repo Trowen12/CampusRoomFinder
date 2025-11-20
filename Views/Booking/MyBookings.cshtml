@@ -1,0 +1,12 @@
+@model IEnumerable<CampusRoomFinder.Models.Booking>
+@{ Layout = "_Layout"; }
+<h3>My Bookings</h3>
+<table class="table">
+  <thead><tr><th>Room</th><th>Booked At (UTC)</th></tr></thead>
+  <tbody>
+  @foreach(var b in Model)
+  {
+    <tr><td>@b.RoomId</td><td>@b.CreatedAtUtc</td></tr>
+  }
+  </tbody>
+</table>

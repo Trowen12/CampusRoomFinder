@@ -1,0 +1,24 @@
+@model IEnumerable<CampusRoomFinder.Models.Hostel>
+@{ Layout = "_Layout"; }
+<h3>Manage Hostels</h3>
+<a class="btn btn-success mb-2" asp-controller="Admin" asp-action="AddHostel">Add Hostel</a>
+<table class="table">
+  <thead><tr><th>Id</th><th>Name</th><th>Actions</th></tr></thead>
+  <tbody>
+  @foreach(var h in Model)
+  {
+    <tr>
+      <td>@h.Id</td>
+      <td>@h.Name</td>
+      <td>
+        <a class="btn btn-sm btn-primary" asp-controller="Admin" asp-action="EditHostel" asp-route-id="@h.Id">Edit</a>
+        <form method="post" asp-controller="Admin" asp-action="DeleteHostel" style="display:inline">
+          <input type="hidden" name="id" value="@h.Id" />
+          <button class="btn btn-sm btn-danger">Delete</button>
+        </form>
+        <a class="btn btn-sm btn-outline-secondary" asp-controller="Admin" asp-action="ManageRooms" asp-route-hostelId="@h.Id">Rooms</a>
+      </td>
+    </tr>
+  }
+  </tbody>
+</table>

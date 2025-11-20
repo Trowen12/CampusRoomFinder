@@ -1,0 +1,17 @@
+@{
+    Layout = "_Layout";
+}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card p-4">
+            <h3>Welcome to CampusRoomFinder</h3>
+            <p class="text-muted">Find & book hostel rooms easily. Use the buttons below to login or register.</p>
+            <div class="d-grid gap-2">
+                <a class="btn btn-primary btn-lg" asp-controller="Home" asp-action="Login">Student Login</a>
+                <a class="btn btn-outline-primary btn-lg" asp-controller="Home" asp-action="Register">Register</a>
+                <hr />
+                <a class="btn btn-outline-secondary btn-lg" asp-controller="Admin" asp-action="Login">Admin Login</a>
+            </div>
+        </div>
+    </div>
+</div>
